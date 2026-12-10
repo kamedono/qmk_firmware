@@ -28,6 +28,8 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     container: ghcr.io/qmk/qmk_cli
+    env:
+      NODE_VERSION: "22.24.0"
 
     steps:
     - uses: actions/checkout@v5
@@ -44,14 +46,14 @@ jobs:
     - name: Install node
       run: |
         source $HOME/.bashrc
-        nvm install 20
-        nvm use 20
+        nvm install "$NODE_VERSION"
+        nvm use "$NODE_VERSION"
         corepack enable
 
     - name: Build docs
       run: |
         source $HOME/.bashrc
-        nvm use 20
+        nvm use "$NODE_VERSION"
         qmk --verbose generate-docs
 
     - name: Deploy
